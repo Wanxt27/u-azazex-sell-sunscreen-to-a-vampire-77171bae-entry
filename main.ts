@@ -54,6 +54,21 @@ function checkLine(line: string, where: string): void {
       throw new Error(`${where}: line must avoid the stock ${banned} joke`);
     }
   }
+  // The convincing anchors: the SPF 50 promise and the zero white cast
+  // on pale skin are what a vampire would actually buy on.
+  if (!line.includes("SPF 50")) {
+    throw new Error(`${where}: line must keep its SPF 50 promise`);
+  }
+  if (!line.includes("zero white cast")) {
+    throw new Error(`${where}: line must keep its zero white cast claim`);
+  }
+  // The twist: sunrise reframed as brunch is the joke that lands last.
+  if (!lower.includes("brunch")) {
+    throw new Error(`${where}: line must keep its sunrise-brunch twist`);
+  }
+  if (!line.endsWith(".")) {
+    throw new Error(`${where}: line must end on its punchline, with a period`);
+  }
 }
 
 checkLine(ENTRY, "entry");
